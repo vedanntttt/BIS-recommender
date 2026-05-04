@@ -1,0 +1,27 @@
+# Vector DB + embeddings
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# Sparse retrieval
+rank-bm25>=0.2.2
+
+# LLM via Groq
+groq>=0.4.0
+
+# PDF parsing
+pdfplumber>=0.10.0
+pymupdf>=1.23.0
+
+# API
+fastapi>=0.104.0
+uvicorn>=0.24.0
+aiofiles>=23.0.0
+python-multipart>=0.0.9
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.24.0
+
+# Cross-encoder re-ranking
+transformers>=4.35.0
+torch>=2.0.0

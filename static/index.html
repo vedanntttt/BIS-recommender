@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIS Standards Recommender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Neumorphism design system ─────────────────────────────── */
+    :root {
+      --bg:          #e4e9f2;
+      --bg-card:     #e4e9f2;
+      --sh-dark:     #b8becc;
+      --sh-light:    #ffffff;
+      --text:        #2d3250;
+      --text-muted:  #7b83a6;
+      --accent:      #4361ee;
+      --accent-dark: #3451d1;
+      --accent-glow: rgba(67,97,238,0.22);
+      --warn:        #f4845f;
+      --green:       #52b788;
+      --radius-lg:   20px;
+      --radius-md:   14px;
+      --radius-sm:   10px;
+      --neu-out:     8px 8px 18px var(--sh-dark), -8px -8px 18px var(--sh-light);
+      --neu-in:      inset 5px 5px 11px var(--sh-dark), inset -5px -5px 11px var(--sh-light);
+      --neu-btn:     5px 5px 12px var(--sh-dark), -5px -5px 12px var(--sh-light);
+      --neu-btn-press: inset 4px 4px 9px var(--sh-dark), inset -4px -4px 9px var(--sh-light);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ────────────────────────────────────────────────── */
+    header {
+      background: var(--bg);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .header-inner {
+      max-width: 780px; margin: 0 auto;
+      padding: 16px 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .logo-wrap {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: var(--bg);
+      box-shadow: var(--neu-out);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-wrap svg { width: 24px; height: 24px; color: var(--accent); }
+    .header-titles h1 {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--text); letter-spacing: -0.3px;
+    }
+    .header-titles p {
+      font-size: 0.72rem; color: var(--text-muted); margin-top: 1px;
+    }
+    .health-pill {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 20px;
+      background: var(--bg);
+      box-shadow: var(--neu-btn);
+      font-size: 0.7rem; color: var(--text-muted); font-weight: 500;
+    }
+    .health-dot { width: 7px; height: 7px; border-radius: 50%; background: #aaa; }
+    .health-dot.ok   { background: var(--green); }
+    .health-dot.err  { background: var(--warn); }
+    .health-dot.spin { background: #f4d03f; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    /* ── Layout ────────────────────────────────────────────────── */
+    main { max-width: 780px; margin: 0 auto; padding: 32px 24px 60px; }
+
+    /* ── Neumorphic card ───────────────────────────────────────── */
+    .neu-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--neu-out);
+      padding: 28px;
+    }
+
+    /* ── Search card ───────────────────────────────────────────── */
+    .search-card { margin-bottom: 28px; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%; height: 110px;
+      background: var(--bg);
+      border: none; outline: none; resize: none;
+      border-radius: var(--radius-md);
+      box-shadow: var(--neu-in);
+      padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem; color: var(--text);
+      line-height: 1.55;
+      transition: box-shadow 0.2s;
+    }
+    textarea::placeholder { color: var(--text-muted); }
+    textarea:focus {
+      box-shadow: var(--neu-in), 0 0 0 3px var(--accent-glow);
+    }
+
+    /* ── Examples ──────────────────────────────────────────────── */
+    .examples-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .ex-chip {
+      background: var(--bg);
+      box-shadow: var(--neu-btn);
+      border: none; cursor: pointer;
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 0.72rem; color: var(--text-muted); font-weight: 500;
+      transition: box-shadow 0.15s, color 0.15s;
+    }
+    .ex-chip:hover { color: var(--accent); box-shadow: var(--neu-out); }
+    .ex-chip:active { box-shadow: var(--neu-btn-press); }
+
+    /* ── Controls row ──────────────────────────────────────────── */
+    .controls-row {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 20px; flex-wrap: wrap;
+    }
+    .select-wrap {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .select-wrap label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+    select {
+      background: var(--bg);
+      border: none; outline: none;
+      box-shadow: var(--neu-in);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px; font-size: 0.8rem;
+      color: var(--text); font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    /* ── Primary button ────────────────────────────────────────── */
+    .btn-primary {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--accent), #4895ef);
+      color: white; border: none; cursor: pointer;
+      padding: 11px 24px; border-radius: var(--radius-md);
+      font-size: 0.85rem; font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 5px 5px 14px var(--sh-dark), -2px -2px 8px var(--sh-light),
+                  inset 0 1px 0 rgba(255,255,255,0.25);
+      transition: box-shadow 0.15s, transform 0.1s, opacity 0.15s;
+    }
+    .btn-primary:hover  { box-shadow: 6px 6px 18px var(--sh-dark), -3px -3px 10px var(--sh-light); }
+    .btn-primary:active { transform: translateY(1px); box-shadow: 3px 3px 10px var(--sh-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary svg { width: 15px; height: 15px; }
+
+    /* ── Loading ────────────────────────────────────────────────── */
+    #loading {
+      display: none; text-align: center; padding: 40px 20px;
+      margin-bottom: 24px;
+    }
+    .spinner-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .spinner {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--bg);
+      box-shadow: var(--neu-out);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spinner::after {
+      content: '';
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 3px solid var(--sh-dark);
+      border-top-color: var(--accent);
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+    .loading-sub   { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* ── Error ──────────────────────────────────────────────────── */
+    #error-box {
+      display: none;
+      background: var(--bg); border-radius: var(--radius-lg);
+      box-shadow: var(--neu-out);
+      padding: 18px 22px; margin-bottom: 24px;
+      border-left: 4px solid var(--warn);
+    }
+    .err-title { font-size: 0.82rem; font-weight: 600; color: var(--warn); }
+    #error-msg { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── Results meta row ──────────────────────────────────────── */
+    .results-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+      margin-bottom: 18px;
+    }
+    .results-meta-label { font-size: 0.8rem; color: var(--text-muted); }
+    .results-meta-label span { color: var(--text); font-weight: 500; font-style: italic; }
+    .latency-badge {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--green); background: var(--bg);
+      padding: 4px 12px; border-radius: 20px;
+      box-shadow: var(--neu-btn);
+    }
+
+    /* ── Standard cards ─────────────────────────────────────────── */
+    #standards-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .std-card {
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--neu-out);
+      padding: 20px 22px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+    .std-card:hover { box-shadow: 10px 10px 22px var(--sh-dark), -10px -10px 22px var(--sh-light); }
+
+    .rank-wrap {
+      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg);
+      box-shadow: var(--neu-out);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700; color: var(--accent);
+    }
+
+    .std-body { flex: 1; min-width: 0; }
+
+    .std-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .std-id {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      letter-spacing: -0.2px;
+    }
+    .copy-btn {
+      background: var(--bg); border: none; cursor: pointer;
+      box-shadow: var(--neu-btn);
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 0.68rem; font-weight: 600; color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      transition: color 0.15s, box-shadow 0.15s;
+      margin-left: auto;
+    }
+    .copy-btn:hover  { color: var(--accent); }
+    .copy-btn:active { box-shadow: var(--neu-btn-press); }
+
+    .std-title {
+      font-size: 0.82rem; color: var(--text-muted);
+      margin-top: 5px; font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    /* Rationale inline ─────── */
+    .std-rationale {
+      margin-top: 10px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--neu-in);
+      padding: 10px 14px;
+      font-size: 0.78rem; color: var(--text-muted);
+      line-height: 1.55;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .rationale-icon { flex-shrink: 0; margin-top: 1px; opacity: 0.7; }
+    .rationale-icon svg { width: 13px; height: 13px; color: var(--accent); }
+
+    /* ── Animations ─────────────────────────────────────────────── */
+    .fade-in { animation: fadeIn 0.35s ease both; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+    .std-card { opacity: 0; animation: fadeIn 0.3s ease forwards; }
+
+    footer {
+      text-align: center; padding: 20px;
+      font-size: 0.7rem; color: var(--text-muted);
+    }
+
+    @media (max-width: 540px) {
+      main { padding: 20px 14px 40px; }
+      .neu-card { padding: 20px 16px; }
+      .btn-primary { padding: 10px 18px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+        </svg>
+      </div>
+      <div class="header-titles">
+        <h1>BIS Standards Recommender</h1>
+        <p>Bureau of Indian Standards &middot; AI-Powered Compliance Search</p>
+      </div>
+      <div class="health-pill">
+        <div class="health-dot spin" id="health-dot"></div>
+        <span id="health-label">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <!-- Search card -->
+    <div class="neu-card search-card">
+      <div class="section-label">Product or process description</div>
+      <textarea
+        id="query-input"
+        placeholder="e.g. We manufacture 33 Grade Ordinary Portland Cement for structural concrete applications in residential buildings…"
+      ></textarea>
+
+      <div class="section-label" style="margin-top:18px;">Quick examples</div>
+      <div class="examples-row" id="examples-container"></div>
+
+      <div class="controls-row">
+        <div class="select-wrap">
+          <label for="top-k">Results</label>
+          <select id="top-k">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+        <button class="btn-primary" id="search-btn" onclick="search()">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/>
+          </svg>
+          Find Applicable Standards
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="neu-card">
+      <div class="spinner-wrap">
+        <div class="spinner"></div>
+        <p class="loading-label" id="loading-label">Searching BIS standards database…</p>
+        <p class="loading-sub" id="loading-sub">Hybrid retrieval + neural re-ranking in progress</p>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div id="error-box">
+      <div class="err-title">Something went wrong</div>
+      <div id="error-msg"></div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-section" style="display:none;">
+      <div class="results-meta">
+        <div class="results-meta-label">Results for <span id="query-echo"></span></div>
+        <div class="latency-badge" id="latency-badge"></div>
+      </div>
+      <div id="standards-list"></div>
+    </div>
+
+  </main>
+
+  <footer>BIS Standards Recommender &middot; Hybrid RAG (BM25 + dense retrieval + cross-encoder re-ranking)</footer>
+
+  <script>
+    // ── Example queries ──────────────────────────────────────────
+    const EXAMPLES = [
+      "33 Grade Ordinary Portland Cement for structural concrete",
+      "High-strength steel bars for reinforced concrete",
+      "Fly ash bricks for masonry walls",
+      "Portland Pozzolana Cement for marine structures",
+      "Mild steel wire rods for general engineering use",
+    ];
+
+    const exContainer = document.getElementById('examples-container');
+    EXAMPLES.forEach(ex => {
+      const btn = document.createElement('button');
+      btn.className = 'ex-chip';
+      btn.textContent = ex.length > 50 ? ex.slice(0, 50) + '…' : ex;
+      btn.title = ex;
+      btn.onclick = () => { document.getElementById('query-input').value = ex; };
+      exContainer.appendChild(btn);
+    });
+
+    // ── Health (updates pill only — button is never blocked) ────
+    async function checkHealth() {
+      const dot   = document.getElementById('health-dot');
+      const label = document.getElementById('health-label');
+      try {
+        const res  = await fetch('/api/health');
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (data.models_ready) {
+          dot.className = 'health-dot ok';
+          label.textContent = `${data.indexed_standards} standards indexed`;
+        } else {
+          dot.className = 'health-dot spin';
+          label.textContent = 'Loading models…';
+          setTimeout(checkHealth, 2000);
+        }
+      } catch {
+        dot.className = 'health-dot spin';
+        label.textContent = 'Connecting…';
+        setTimeout(checkHealth, 2000);
+      }
+    }
+    checkHealth();
+
+    // ── Helpers ──────────────────────────────────────────────────
+    const $ = id => document.getElementById(id);
+    function show(id) { $(id).style.display = ''; }
+    function hide(id) { $(id).style.display = 'none'; }
+
+    function toTitleCase(str) {
+      if (!str) return '';
+      return str.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
+    }
+
+    // Filter out garbage titles extracted from PDF body text
+    function cleanTitle(raw) {
+      if (!raw || raw.trim().length < 4) return '';
+      const t = raw.trim();
+      // Reject titles that are clearly body text, not a standard name
+      if (/^\d+\.\s/.test(t)) return '';          // starts with "1. "
+      if (/\bsetting time\b/i.test(t)) return '';
+      if (/\bmanufacture, chemical\b/i.test(t)) return '';
+      if (/\bhas been found\b/i.test(t)) return '';
+      if (/\bscope\s*[—–-]/i.test(t)) return '';
+      if (/\bsoundness\b.*\bunaerated\b/i.test(t)) return '';
+      if (t.includes('�')) return '';         // contains replacement char (PDF junk)
+      // If it's very long and contains em-dashes/semicolons it's probably body text
+      if (t.length > 80 && /[—–;]/.test(t)) return '';
+      return toTitleCase(t);
+    }
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      });
+    }
+
+    // ── Search ───────────────────────────────────────────────────
+    async function doQuery(query, topK) {
+      return fetch('/api/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, top_k: topK }),
+      });
+    }
+
+    async function search() {
+      const query = $('query-input').value.trim();
+      if (!query) { $('query-input').focus(); return; }
+      const topK = parseInt($('top-k').value, 10);
+      const btn  = $('search-btn');
+
+      btn.disabled = true;
+      hide('results-section');
+      hide('error-box');
+      $('loading').style.display = 'block';
+      $('loading-label').textContent = 'Searching BIS standards database…';
+      $('loading-sub').textContent = 'Hybrid retrieval + neural re-ranking in progress';
+
+      try {
+        let res = await doQuery(query, topK);
+
+        // Auto-retry if server is still warming up (503), up to ~30s
+        let retries = 0;
+        while (res.status === 503 && retries < 10) {
+          retries++;
+          $('loading-label').textContent = 'Server is warming up…';
+          $('loading-sub').textContent = `Retrying in 3s (attempt ${retries}/10)`;
+          await new Promise(r => setTimeout(r, 3000));
+          $('loading-label').textContent = 'Searching BIS standards database…';
+          $('loading-sub').textContent = 'Hybrid retrieval + neural re-ranking in progress';
+          res = await doQuery(query, topK);
+        }
+
+        $('loading').style.display = 'none';
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ detail: res.statusText }));
+          $('error-msg').textContent = err.detail || 'Unexpected server error.';
+          show('error-box');
+          return;
+        }
+
+        const data = await res.json();
+        renderResults(query, data);
+
+      } catch (e) {
+        $('loading').style.display = 'none';
+        $('error-msg').textContent = e.message || 'Network error — is the server running?';
+        show('error-box');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderResults(query, data) {
+      const echo = query.length > 70 ? query.slice(0, 70) + '…' : query;
+      $('query-echo').textContent = `"${echo}"`;
+      $('latency-badge').textContent = `${data.latency_seconds.toFixed(2)}s`;
+
+      const list = $('standards-list');
+      list.innerHTML = '';
+
+      data.retrieved_standards.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'std-card';
+        card.style.animationDelay = `${i * 60}ms`;
+
+        const title = cleanTitle(s.title);
+
+        card.innerHTML = `
+          <div class="rank-wrap">${i + 1}</div>
+          <div class="std-body">
+            <div class="std-top">
+              <span class="std-id">${escHtml(s.standard_id)}</span>
+              <button class="copy-btn" onclick="copyText('${escHtml(s.standard_id)}', this)">Copy</button>
+            </div>
+            ${title ? `<div class="std-title">${escHtml(title)}</div>` : ''}
+            ${s.rationale ? `
+            <div class="std-rationale">
+              <span class="rationale-icon">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </span>
+              <span>${escHtml(s.rationale)}</span>
+            </div>` : ''}
+          </div>`;
+
+        list.appendChild(card);
+      });
+
+      $('results-section').style.display = '';
+    }
+
+    // Ctrl/Cmd+Enter to submit
+    $('query-input').addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') search();
+    });
+  </script>
+</body>
+</html>

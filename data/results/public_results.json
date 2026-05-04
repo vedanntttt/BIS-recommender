@@ -1,0 +1,142 @@
+[
+  {
+    "id": "PUB-01",
+    "retrieved_standards": [
+      "IS 269: 1989",
+      "IS 8112: 1989",
+      "IS 8043: 1991",
+      "IS 8042: 1989",
+      "IS 12269: 1987"
+    ],
+    "latency_seconds": 1.781,
+    "expected_standards": [
+      "IS 269: 1989"
+    ]
+  },
+  {
+    "id": "PUB-02",
+    "retrieved_standards": [
+      "IS 383: 1970",
+      "IS 3068: 1986",
+      "IS 6579: 1981",
+      "IS 2686: 1977",
+      "IS 1195: 2002"
+    ],
+    "latency_seconds": 1.462,
+    "expected_standards": [
+      "IS 383: 1970"
+    ]
+  },
+  {
+    "id": "PUB-03",
+    "retrieved_standards": [
+      "IS 458: 2003",
+      "IS 3597: 1998",
+      "IS 12592: 2002",
+      "IS 9893: 1981",
+      "IS 456: 2000"
+    ],
+    "latency_seconds": 1.481,
+    "expected_standards": [
+      "IS 458: 2003"
+    ]
+  },
+  {
+    "id": "PUB-04",
+    "retrieved_standards": [
+      "IS 2185 (Part 1): 1979",
+      "IS 2185 (Part 2): 1983",
+      "IS 2185 (Part 1): 1997",
+      "IS 5751: 1984",
+      "IS 12440: 1988"
+    ],
+    "latency_seconds": 1.545,
+    "expected_standards": [
+      "IS 2185 (Part 2): 1983"
+    ]
+  },
+  {
+    "id": "PUB-05",
+    "retrieved_standards": [
+      "IS 459: 1992",
+      "IS 14871: 2000",
+      "IS 1626: 1984",
+      "IS 2096: 1992",
+      "IS 5913: 2003"
+    ],
+    "latency_seconds": 2.073,
+    "expected_standards": [
+      "IS 459: 1992"
+    ]
+  },
+  {
+    "id": "PUB-06",
+    "retrieved_standards": [
+      "IS 455: 1989",
+      "IS 1489 (Part 1): 1991",
+      "IS 269: 1989",
+      "IS 12089: 1987",
+      "IS 8112: 1989"
+    ],
+    "latency_seconds": 1.443,
+    "expected_standards": [
+      "IS 455: 1989"
+    ]
+  },
+  {
+    "id": "PUB-07",
+    "retrieved_standards": [
+      "IS 1489 (Part 2): 1991",
+      "IS 1489 (Part 1): 1991",
+      "IS 4032: 1985",
+      "IS 8112: 1989",
+      "IS 12269: 1987"
+    ],
+    "latency_seconds": 1.561,
+    "expected_standards": [
+      "IS 1489 (Part 2): 1991"
+    ]
+  },
+  {
+    "id": "PUB-08",
+    "retrieved_standards": [
+      "IS 3466: 1988",
+      "IS 2116: 1980",
+      "IS 2250: 1981",
+      "IS 2185 (Part 1): 1979",
+      "IS 12440: 1988"
+    ],
+    "latency_seconds": 1.478,
+    "expected_standards": [
+      "IS 3466: 1988"
+    ]
+  },
+  {
+    "id": "PUB-09",
+    "retrieved_standards": [
+      "IS 6909: 1990",
+      "IS 12330: 1988",
+      "IS 12089: 1987",
+      "IS 10175 (Part 1): 1993",
+      "IS 269: 1989"
+    ],
+    "latency_seconds": 1.704,
+    "expected_standards": [
+      "IS 6909: 1990"
+    ]
+  },
+  {
+    "id": "PUB-10",
+    "retrieved_standards": [
+      "IS 8042: 1989",
+      "IS 8112: 1989",
+      "IS 8043: 1991",
+      "IS 1489 (Part 1): 1991",
+      "IS 1489 (Part 2): 1991"
+    ],
+    "latency_seconds": 1.744,
+    "expected_standards": [
+      "IS 8042: 1989"
+    ]
+  }
+]
