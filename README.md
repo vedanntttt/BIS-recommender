@@ -39,9 +39,9 @@ python eval_script.py --results data/results/public_results.json
 
 ## Quick Start for Judges
 
-### Option A: If prebuilt indexes are included
+### Option A: Use the GitHub repo directly
 
-Use this option when the submitted zip contains:
+The GitHub repository already includes the prebuilt indexes and dataset files needed for direct inference:
 
 ```text
 data/dataset.pdf
@@ -50,7 +50,7 @@ data/chunks/all_chunks.json
 data/chunks/bm25_index.pkl
 ```
 
-Steps:
+Judges can use the repo directly with these steps:
 
 ```bash
 pip install -r requirements.txt
@@ -75,9 +75,9 @@ If the private test file is in the project root instead, run:
 python inference.py --input hidden_private_dataset.json --output team_results.json
 ```
 
-### Option B: If indexes are not included
+### Option B: Rebuild indexes only if these files are missing
 
-Use this option when the repo does not include `data/chroma_db/` or `data/chunks/`.
+Use this option only if `data/chroma_db/`, `data/chunks/`, or `data/dataset.pdf` are missing.
 
 Steps:
 
@@ -218,7 +218,7 @@ requirements.txt
 .env.example
 ```
 
-Generated indexes and the organizer-provided PDF are ignored by Git by default:
+These are the prebuilt files used for direct inference:
 
 ```text
 data/chroma_db/
@@ -227,47 +227,7 @@ data/chunks/all_chunks.json
 data/dataset.pdf
 ```
 
-For zip submission, include these files/folders if allowed by the organizers so judges can skip rebuilding the indexes.
-
-## Creating a Zip with Prebuilt Indexes
-
-Before creating the zip, make sure these paths exist:
-
-```text
-data/dataset.pdf
-data/chroma_db/
-data/chunks/all_chunks.json
-data/chunks/bm25_index.pkl
-```
-
-If they do not exist, build them:
-
-```bash
-python src/ingest.py
-python src/embed.py
-```
-
-On Windows PowerShell, create a zip from the project parent folder:
-
-```powershell
-Compress-Archive -Path "BIS Rag project" -DestinationPath "BIS_RAG_submission.zip" -Force
-```
-
-Before submitting, open the zip and confirm it contains:
-
-```text
-inference.py
-eval_script.py
-requirements.txt
-README.md
-src/
-data/public_test_set.json
-data/results/public_results.json
-data/dataset.pdf
-data/chroma_db/
-data/chunks/all_chunks.json
-data/chunks/bm25_index.pkl
-```
+These files are already pushed in the GitHub repository, so judges can run the project directly from GitHub without rebuilding indexes.
 
 ## Running the Web App
 
