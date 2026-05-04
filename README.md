@@ -4,6 +4,8 @@ A Retrieval Augmented Generation (RAG) system for the BIS x Sigma Squad Hackatho
 
 The project focuses on the Building Materials category, including cement, concrete, aggregates, pipes, masonry blocks, roofing sheets, and related standards from the provided BIS SP 21 dataset. Given a product query, the system returns the top relevant IS standard identifiers in the strict format required by the hackathon evaluation script.
 
+Note:the project will take 10-15 sec to warmup at the start
+
 ## Hackathon Requirement
 
 The official judging entry point is [inference.py](inference.py). Judges can test the project with:
